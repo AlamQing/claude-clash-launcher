@@ -74,6 +74,24 @@ export interface TranslationResources {
       }
     }
     home: {
+      claude: {
+        checkFailed: string
+        checking: string
+        checkPage: string
+        claudeMissing: string
+        description: string
+        dnsFailed: string
+        ipMismatch: string
+        launchFailed: string
+        missingIp: string
+        open: string
+        pageUnavailable: string
+        passed: string
+        timeout: string
+        tunInactive: string
+        udpFailed: string
+        unsupportedRegion: string
+      }
       components: {
         clashInfo: {
           fields: {

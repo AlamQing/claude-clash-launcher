@@ -30,6 +30,10 @@ export type {
   UnlockItem,
 } from './bindings'
 
+export function launchClaude() {
+  return commands.launchClaude()
+}
+
 export async function copyClashEnv() {
   return commands.copyClashEnv()
 }

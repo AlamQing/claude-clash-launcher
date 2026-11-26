@@ -1,4 +1,22 @@
 {
+  "claude": {
+    "open": "開啟 Claude",
+    "description": "啟動前檢查 Clash Verge 的 TUN、出口 IP、DNS 和 WebRTC UDP。",
+    "checking": "正在檢查 Claude 網路…",
+    "passed": "檢查已通過，正在開啟 Claude。",
+    "tunInactive": "請在 Clash Verge 啟用 TUN 後再試。",
+    "missingIp": "檢測頁未回傳完整的 IPv4 出口。",
+    "ipMismatch": "Cloudflare 和 Claude 的出口 IP 不一致。",
+    "unsupportedRegion": "檢測頁未確認 Claude 出口屬於支援地區。",
+    "dnsFailed": "檢測頁未確認 DNS 出口無洩漏。",
+    "udpFailed": "WebRTC UDP 檢測未通過，或其出口與 Claude 不一致。",
+    "pageUnavailable": "無法存取檢測頁。",
+    "timeout": "檢查逾時，請確認連線後再試。",
+    "launchFailed": "無法開啟 Claude。",
+    "claudeMissing": "在啟動目錄中找不到原版 Claude。",
+    "checkPage": "查看檢測頁",
+    "checkFailed": "無法執行 Claude 檢查。"
+  },
   "page": {
     "tooltips": {
       "lightweightMode": "輕量模式",
