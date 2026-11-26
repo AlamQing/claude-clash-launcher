@@ -26,6 +26,11 @@ pub(super) async fn resolve_scheme(param: &str) -> Result<()> {
     let link_parsed = Url::parse(param_str)
         .map_err(|e| anyhow::anyhow!("failed to parse deep link: {e:?}, param: {masked_deep_link}"))?;
 
+    #[cfg(target_os = "macos")]
+    if link_parsed.as_str() == "clash-verge://launch-claude" {
+        return show_claude_check().await;
+    }
+
     let Some(link) = decode_subscription_link(&link_parsed) else {
         logging!(
             warn,
@@ -40,6 +45,31 @@ pub(super) async fn resolve_scheme(param: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(target_os = "macos")]
+async fn show_claude_check() -> Result<()> {
+    use crate::{core::lightweight, utils::window_manager::WindowManager};
+    use std::time::Duration;
+
+    // A cold launch can receive the URL before Mihomo and the main window are ready.
+    let _ = tokio::time::timeout(Duration::from_secs(15), async {
+        while !super::is_resolve_done() {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+    })
+    .await;
+
+    if lightweight::is_in_lightweight_mode() {
+        lightweight::exit_lightweight_mode().await;
+    } else {
+        WindowManager::show_main_window().await;
+    }
+
+    let window = WindowManager::get_main_window().ok_or_else(|| anyhow::anyhow!("main window is unavailable"))?;
+    let url = window.url()?;
+    let destination = url.join("/?launch=claude")?;
+    window.navigate(destination)?;
+    Ok(())
+}
 async fn import_subscription(url: &str, name: Option<&String>) {
     let had_current_profile = {
         let profiles = Config::profiles().await;
