@@ -1,9 +1,9 @@
-import { VerifiedUserOutlined } from '@mui/icons-material'
-import { Alert, Button, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, Stack, Typography } from '@mui/material'
 import { useLockFn } from 'ahooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import claudeIcon from '@/assets/image/claude-app.png'
 import { EnhancedCard } from '@/components/home/enhanced-card'
 import { launchClaude } from '@/services/cmds'
 import { mutate } from '@/services/mutate'
@@ -54,8 +54,15 @@ export const ClaudeLaunchCard = () => {
   return (
     <EnhancedCard
       title="Claude"
-      icon={<VerifiedUserOutlined />}
-      iconColor="primary"
+      icon={
+        <Box
+          component="img"
+          src={claudeIcon}
+          alt=""
+          sx={{ width: 42, height: 42 }}
+        />
+      }
+      iconColor="warning"
       action={
         <Button
           size="small"
