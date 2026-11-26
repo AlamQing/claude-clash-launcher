@@ -40,7 +40,7 @@
 
 **🍎 macOS**
 
-- macOS：首页新增 Claude 启动入口，网络检测通过后打开 Claude。
+- macOS：首页和 Claude 快捷图标可在网络检测通过后打开 Claude。
 
 </details>
 

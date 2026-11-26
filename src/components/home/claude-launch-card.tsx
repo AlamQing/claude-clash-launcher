@@ -1,7 +1,8 @@
 import { Alert, Box, Button, Stack, Typography } from '@mui/material'
 import { useLockFn } from 'ahooks'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 
 import claudeIcon from '@/assets/image/claude-app.png'
 import { EnhancedCard } from '@/components/home/enhanced-card'
@@ -26,6 +27,8 @@ const failureMessages = {
 
 export const ClaudeLaunchCard = () => {
   const { t } = useTranslation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const handledLaunchRef = useRef(false)
   const [checking, setChecking] = useState(false)
   const [passed, setPassed] = useState(false)
   const [failure, setFailure] = useState<keyof typeof failureMessages>()
@@ -50,6 +53,20 @@ export const ClaudeLaunchCard = () => {
       setChecking(false)
     }
   })
+
+  useEffect(() => {
+    if (searchParams.get('launch') !== 'claude') {
+      handledLaunchRef.current = false
+      return
+    }
+    if (handledLaunchRef.current) return
+    handledLaunchRef.current = true
+
+    const nextParams = new URLSearchParams(searchParams)
+    nextParams.delete('launch')
+    setSearchParams(nextParams, { replace: true })
+    void launch()
+  }, [launch, searchParams, setSearchParams])
 
   return (
     <EnhancedCard
