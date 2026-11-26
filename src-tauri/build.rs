@@ -1,4 +1,25 @@
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
+        let source = "macos/claude-check.swift";
+        println!("cargo:rerun-if-changed={source}");
+        let architecture = match std::env::var("CARGO_CFG_TARGET_ARCH")?.as_str() {
+            "aarch64" => "arm64",
+            "x86_64" => "x86_64",
+            _ => return Err("unsupported architecture for the Claude preflight".into()),
+        };
+        let output =
+            std::path::PathBuf::from(std::env::var_os("OUT_DIR").ok_or("OUT_DIR is not set")?).join("claude-check");
+        let status = std::process::Command::new("xcrun")
+            .args(["--sdk", "macosx", "swiftc", "-swift-version", "5", "-O", "-target"])
+            .arg(format!("{architecture}-apple-macosx11.0"))
+            .args([source, "-o"])
+            .arg(&output)
+            .status()?;
+        if !status.success() {
+            return Err("failed to compile the Claude preflight".into());
+        }
+    }
+
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
         && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc")
     {

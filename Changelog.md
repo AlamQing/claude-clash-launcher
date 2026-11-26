@@ -38,6 +38,9 @@
 <details>
 <summary><strong> ✨ 新增功能 </strong></summary>
 
+**🍎 macOS**
+
+- macOS：首页新增 Claude 启动入口，网络检测通过后打开 Claude。
 
 </details>
 

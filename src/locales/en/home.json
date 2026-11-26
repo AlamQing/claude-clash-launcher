@@ -1,4 +1,22 @@
 {
+  "claude": {
+    "open": "Open Claude",
+    "description": "Checks Clash Verge TUN, exit IPs, DNS, and WebRTC UDP before opening Claude.",
+    "checking": "Checking Claude connectivity…",
+    "passed": "Checks passed. Claude is opening.",
+    "tunInactive": "Turn on TUN in Clash Verge and try again.",
+    "missingIp": "The check page did not return both IPv4 exit addresses.",
+    "ipMismatch": "The Cloudflare and Claude exit IPs differ.",
+    "unsupportedRegion": "The check page did not confirm a supported Claude region.",
+    "dnsFailed": "The check page did not confirm a leak-free DNS exit.",
+    "udpFailed": "The WebRTC UDP check failed or its exit differs from Claude.",
+    "pageUnavailable": "The check page could not be loaded.",
+    "timeout": "The check timed out. Check your connection and try again.",
+    "launchFailed": "Claude could not be opened.",
+    "claudeMissing": "The original Claude app is missing from the launcher directory.",
+    "checkPage": "View check page",
+    "checkFailed": "The Claude check could not run."
+  },
   "page": {
     "tooltips": {
       "lightweightMode": "Lightweight Mode",
